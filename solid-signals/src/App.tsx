@@ -1,5 +1,5 @@
-// SolidApp.tsx
 import { createSignal, For } from 'solid-js';
+import './App.css';
 
 interface Product {
   id: number;
@@ -7,50 +7,61 @@ interface Product {
   price: number;
 }
 
-// Компонент товара
 function Product(props: { product: Product; onAdd: (product: Product) => void }) {
-  console.log(`⚡ Инициализация товара: ${props.product.name}`);
+  console.log(`✨ ${props.product.name} - инициализация (1 раз)`);
   return (
-    <div style={{ border: '1px solid #ccc', padding: '10px', margin: '5px' }}>
-      <span>{props.product.name} - {props.product.price}₽ </span>
-      <button onClick={() => props.onAdd(props.product)}>Добавить</button>
+    <div class="product-item">
+      <div>
+        <span class="product-name">{props.product.name}</span>
+        <span class="product-price">{props.product.price} ₽</span>
+      </div>
+      <button class="button" onClick={() => props.onAdd(props.product)}>Добавить</button>
     </div>
   );
 }
 
-// Компонент иконки корзины
-function CartIcon(props: { count: number }) {
-  console.log('⚡ Инициализация иконки');
-  return <div>🛍️ Корзина: {props.count}</div>;
+function Cart(props: { count: number }) {
+  console.log('🛒 Cart компонент - инициализация (1 раз)');
+  return (
+    <div class="cart">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count">{props.count}</span>
+      <span class="cart-label">товаров</span>
+    </div>
+  );
 }
 
-export default function SolidApp() {
-  const [cartCount, setCartCount] = createSignal(0);
-  const products: Product[] = [
+export default function App() {
+  const [count, setCount] = createSignal(0);
+  const products = [
     { id: 1, name: 'Ноутбук', price: 50000 },
     { id: 2, name: 'Мышь', price: 1500 }
   ];
 
-  console.log('⚡ Инициализация родителя');
-
-  const addToCart = (product: Product) => {
-    console.log(`✅ Добавлен: ${product.name}`);
-    setCartCount(prev => prev + 1);
-  };
+  console.log('✨ Solid: инициализация (1 раз)');
 
   return (
-    <div>
-      <h2>Solid (рендер только 1 раз)</h2>
-      <CartIcon count={cartCount()} />
+    <div class="app solid">
+      <h1>🔷 Solid Example</h1>
       
-      <For each={products}>
-        {(product) => (
-          <Product 
-            product={product} 
-            onAdd={addToCart}
-          />
-        )}
-      </For>
+      <Cart count={count()} />
+
+      <div class="products">
+        <h3>Товары:</h3>
+        <For each={products}>
+          {(product) => (
+            <Product 
+              product={product} 
+              onAdd={() => setCount(c => c + 1)}
+            />
+          )}
+        </For>
+      </div>
+
+      <div class="hint">
+        <p>📢 Открой консоль (F12)</p>
+        <p class="hint-text">Компоненты живут вечно! Никаких ререндеров</p>
+      </div>
     </div>
   );
 }
