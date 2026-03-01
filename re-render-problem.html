@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счетчик</title>
+</head>
+
+<body>
+    <div id="counter">0</div>
+
+    <script>
+        const element = document.getElementById('counter');
+        let count = 0;
+
+        function getIsEven(num) {
+            return num % 2 === 0;
+        }
+
+        function getParity(num) {
+            return getIsEven(num) ? "even" : "odd";
+        }
+
+        function updateDisplay() {
+            element.innerText = getParity(count);
+        }
+
+        // Инициализация
+        updateDisplay();
+
+        // Обновление каждую секунду
+        setInterval(() => {
+            count += 2;
+            updateDisplay();
+        }, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счетчик через Signals</title>
+</head>
+<body>
+    <div id="counter"></div>
+    
+    <script type="module">
+        import { signal, effect, computed } from 'https://esm.sh/@preact/signals-core@1.6.0';
+        
+        const element = document.getElementById('counter');
+        const count = signal(0);
+        const isEven = computed(() => count.value % 2 === 0);
+        const parity = computed(() => isEven.value ? "even" : "odd");
+        effect(() => element.innerText = parity.value)
+        setInterval(()=>{count.value += 1}, 1000);
+    </script>
+</body>
+</html>
